@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useGameStore } from '../../store/useGameStore';
 import { soundEngine } from '../../utils/soundEngine';
 import { BookOpen, Send, X, MessageSquare, Building2, User, Sparkles } from 'lucide-react';
@@ -52,6 +52,19 @@ export const HarborGuestbookModal: React.FC = () => {
   const [name, setName] = useState('');
   const [org, setOrg] = useState('');
   const [message, setMessage] = useState('');
+
+  // Dismiss on Escape
+  useEffect(() => {
+    if (!isGuestbookOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        soundEngine.playClickSound();
+        setGuestbookOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isGuestbookOpen, setGuestbookOpen]);
 
   if (!isGuestbookOpen) return null;
 

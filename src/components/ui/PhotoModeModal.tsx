@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useGameStore } from '../../store/useGameStore';
 import { soundEngine } from '../../utils/soundEngine';
 import { Camera, Download, X, Sliders, Sparkles } from 'lucide-react';
@@ -10,6 +10,19 @@ export const PhotoModeModal: React.FC = () => {
   const setPhotoFilter = useGameStore((s) => s.setPhotoFilter);
 
   const [isCapturing, setIsCapturing] = useState(false);
+
+  // Close Photo Mode on Escape or P
+  useEffect(() => {
+    if (!isPhotoModeOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+        soundEngine.playClickSound();
+        setPhotoModeOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isPhotoModeOpen, setPhotoModeOpen]);
 
   if (!isPhotoModeOpen) return null;
 

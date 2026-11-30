@@ -146,10 +146,10 @@ export const MainMenu: React.FC = () => {
       {/* ========================================================================= */}
       {/* 2. CENTRAL DUAL-INTENT GATEWAY HERO CARDS */}
       {/* ========================================================================= */}
-      <div className="w-full max-w-5xl mx-auto my-auto py-5 sm:py-8 flex flex-col items-center">
+      <div className="w-full max-w-5xl mx-auto my-auto py-3 sm:py-5 flex flex-col items-center">
         
         {/* Live 3D Pre-warming & Orbit Status Badge */}
-        <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1 rounded-full bg-[#1B2822]/90 backdrop-blur-md border border-[#D6BC83]/40 text-[#D6BC83] text-[11px] sm:text-xs font-mono mb-3 shadow-md max-w-full">
+        <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1 rounded-full bg-[#1B2822]/90 backdrop-blur-md border border-[#D6BC83]/40 text-[#D6BC83] text-[11px] sm:text-xs font-mono mb-2.5 shadow-md max-w-full">
           <span className="relative flex h-2 w-2 shrink-0">
             <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isWorldPrewarmed ? 'bg-emerald-400' : 'bg-amber-400'} opacity-75`}></span>
             <span className={`relative inline-flex rounded-full h-2 w-2 ${isWorldPrewarmed ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
@@ -161,45 +161,45 @@ export const MainMenu: React.FC = () => {
           </span>
         </div>
 
-        <h1 className="text-2xl sm:text-4xl md:text-5xl font-heading font-extrabold text-[#F0E9DA] tracking-tight text-center mb-2 drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)] px-2">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-heading font-extrabold text-[#F0E9DA] tracking-tight text-center mb-1.5 drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)] px-2">
           Choose How You Wish to Explore
         </h1>
-        <p className="text-xs sm:text-sm md:text-base text-[#F0E9DA]/85 font-sans text-center max-w-xl mb-5 sm:mb-6 leading-relaxed drop-shadow-sm px-2">
-          Immerse yourself in a real-time WebGL island with physics and procedural sound, or jump straight to the executive 2D dossier.
+        <p className="text-xs sm:text-sm text-[#F0E9DA]/85 font-sans text-center max-w-xl mb-4 sm:mb-5 leading-relaxed drop-shadow-sm px-2">
+          Traverse an interactive real-time 3D archipelago with physics & sound, or jump directly into the executive 2D dossier.
         </p>
 
         {/* The Two Equal-Weight Primary Choice Cards (Game UI Styled) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-7 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-6 w-full">
           
           {/* CARD A: 3D WORLD EXPLORATION */}
           <div 
             onClick={handleStart3D}
-            className="group relative game-frame game-corner-brackets rounded-3xl p-5 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+            className="group relative game-frame game-corner-brackets rounded-3xl p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.015] cursor-pointer"
           >
-            <div className="absolute top-4 sm:top-5 right-4 sm:right-5 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold">
+            <div className="absolute top-4 right-4 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold">
               <span className={`w-1.5 h-1.5 rounded-full ${isWorldPrewarmed ? 'bg-emerald-400' : 'bg-amber-400'} animate-pulse shadow-[0_0_6px_#34d399]`} />
               <span>{isWorldPrewarmed ? '3D ENGINE READY' : `PRE-WARMING ${worldPrewarmProgress}%`}</span>
             </div>
 
             <div>
               {/* Badge */}
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#8B2020] to-[#591010] border border-[#D6BC83]/60 text-[#FFF2D1] font-mono text-[11px] font-bold mb-4 shadow-sm">
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-gradient-to-r from-[#8B2020] to-[#591010] border border-[#D6BC83]/60 text-[#FFF2D1] font-mono text-[10.5px] font-bold mb-3 shadow-sm">
                 <Compass className="w-3.5 h-3.5 text-[#D6BC83]" />
                 <span>Immersive 3D Experience</span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-[#F0E9DA] group-hover:text-[#D6BC83] transition-colors mb-2 tracking-tight drop-shadow">
+              <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-[#F0E9DA] group-hover:text-[#D6BC83] transition-colors mb-1.5 tracking-tight drop-shadow">
                 Explore 3D Island
               </h3>
-              <p className="text-xs sm:text-sm text-[#F0E9DA]/85 font-sans leading-relaxed mb-5 sm:mb-6">
-                Freely traverse an interactive 3D archipelago with third-person character physics, 18 architectural district stations, and procedural Web Audio.
+              <p className="text-xs sm:text-sm text-[#F0E9DA]/85 font-sans leading-relaxed mb-4">
+                Freely traverse an interactive 3D archipelago with third-person character physics, 18 architectural district stations, and realistic foley audio.
               </p>
 
               {/* Feature Highlights */}
-              <ul className="space-y-2 text-xs font-sans text-[#F0E9DA]/90 mb-6 sm:mb-8 border-t border-[#3A4B40]/40 pt-4">
+              <ul className="space-y-1.5 text-xs font-sans text-[#F0E9DA]/90 mb-5 border-t border-[#3A4B40]/40 pt-3">
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D6BC83] shadow-sm shrink-0" />
-                  <span><strong>WASD & Sprint</strong> character controls + Rapier 3D physics</span>
+                  <span><strong>WASD & Sprint</strong> controls + Rapier 3D physics</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D6BC83] shadow-sm shrink-0" />
@@ -214,7 +214,7 @@ export const MainMenu: React.FC = () => {
 
             {/* CTA Button */}
             <button 
-              className="w-full py-3.5 px-6 game-btn-tactile game-btn-gold text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+              className="w-full py-3 px-6 game-btn-tactile game-btn-gold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-lg"
             >
               <span>{hasStarted ? 'Resume 3D World' : (isWorldPrewarmed ? 'Enter 3D World (Zero Lag)' : 'Enter 3D World')}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -224,38 +224,38 @@ export const MainMenu: React.FC = () => {
           {/* CARD B: EXECUTIVE 2D DOSSIER (FAST RECRUITER MODE) */}
           <div 
             onClick={handleOpen2D}
-            className="group relative game-frame game-corner-brackets rounded-3xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.02] cursor-pointer"
+            className="group relative game-frame game-corner-brackets rounded-3xl p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl flex flex-col justify-between transition-all duration-300 hover:scale-[1.015] cursor-pointer"
           >
-            <div className="absolute top-5 right-5 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D6BC83]/20 border border-[#D6BC83]/40 text-[#D6BC83] text-[10px] font-mono font-bold">
+            <div className="absolute top-4 right-4 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D6BC83]/20 border border-[#D6BC83]/40 text-[#D6BC83] text-[10px] font-mono font-bold">
               <span>ZERO WAIT TIME</span>
             </div>
 
             <div>
               {/* Badge */}
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#111916] border border-[#D6BC83]/40 text-[#D6BC83] font-mono text-[11px] font-bold mb-4 shadow-sm">
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#111916] border border-[#D6BC83]/40 text-[#D6BC83] font-mono text-[10.5px] font-bold mb-3 shadow-sm">
                 <Briefcase className="w-3.5 h-3.5 text-[#D6BC83]" />
                 <span>Executive Recruiter View</span>
               </div>
 
-              <h3 className="text-2xl font-heading font-extrabold text-[#F0E9DA] group-hover:text-[#D6BC83] transition-colors mb-2 tracking-tight drop-shadow">
+              <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-[#F0E9DA] group-hover:text-[#D6BC83] transition-colors mb-1.5 tracking-tight drop-shadow">
                 Quick 2D Portfolio
               </h3>
-              <p className="text-xs sm:text-sm text-[#F0E9DA]/85 font-sans leading-relaxed mb-6">
+              <p className="text-xs sm:text-sm text-[#F0E9DA]/85 font-sans leading-relaxed mb-4">
                 Fast, friction-free standard portfolio designed for hiring managers and recruiters. Instant access to case studies, live demos, and credentials.
               </p>
 
               {/* Feature Highlights */}
-              <ul className="space-y-2 text-xs font-sans text-[#F0E9DA]/90 mb-8 border-t border-[#3A4B40]/40 pt-4">
+              <ul className="space-y-1.5 text-xs font-sans text-[#F0E9DA]/90 mb-5 border-t border-[#3A4B40]/40 pt-3">
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D6BC83] shadow-sm" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D6BC83] shadow-sm shrink-0" />
                   <span><strong>19 Production Projects</strong> (C++ Engine, Autonomous AI, WebAR)</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D6BC83] shadow-sm" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D6BC83] shadow-sm shrink-0" />
                   <span><strong>Harvard CS50x</strong> academic rigor & transcript verification</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D6BC83] shadow-sm" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D6BC83] shadow-sm shrink-0" />
                   <span><strong>1-Click PDF Resume</strong> & direct email courier contact</span>
                 </li>
               </ul>
@@ -263,7 +263,7 @@ export const MainMenu: React.FC = () => {
 
             {/* CTA Button */}
             <button 
-              className="w-full py-3.5 px-6 game-btn-tactile game-btn-emerald text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+              className="w-full py-3 px-6 game-btn-tactile game-btn-emerald text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-lg"
             >
               <span>Open Executive 2D Dossier</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

@@ -5,7 +5,7 @@ import { soundEngine } from '../../utils/soundEngine';
 import { 
   Compass, BookOpen, Layers, Menu, Navigation, Sparkles, 
   Ship, Eye, X, Volume2, VolumeX, FileText, Award, MapPin,
-  Camera, Zap, Bot, Swords, MessageSquare 
+  Camera, Zap, Bot, Swords, MessageSquare, ChevronDown 
 } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -50,6 +50,7 @@ export const HUD: React.FC = () => {
   const resetCourierShip = useGameStore((state) => state.resetCourierShip);
 
   const [isLocked, setIsLocked] = useState(false);
+  const [isActivitiesOpen, setIsActivitiesOpen] = useState(false);
 
   // Auto-dismiss unlocked milestone badges after 6 seconds
   useEffect(() => {
@@ -75,16 +76,29 @@ export const HUD: React.FC = () => {
     return () => document.removeEventListener('pointerlockchange', handleLockChange);
   }, []);
 
-  // Escape key handler to exit vessel cinematic mode
+  // Escape key handler to exit vessel cinematic mode or close activities menu
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isWatchingVessel) {
-        setIsWatchingVessel(false);
+      if (e.key === 'Escape') {
+        if (isActivitiesOpen) {
+          setIsActivitiesOpen(false);
+          return;
+        }
+        if (isWatchingVessel) {
+          setIsWatchingVessel(false);
+        }
       }
     };
+    const handleClickOutside = () => {
+      if (isActivitiesOpen) setIsActivitiesOpen(false);
+    };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isWatchingVessel, setIsWatchingVessel]);
+    window.addEventListener('click', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('click', handleClickOutside);
+    };
+  }, [isWatchingVessel, setIsWatchingVessel, isActivitiesOpen]);
 
   const requestLock = () => {
     soundEngine.playClickSound();
@@ -302,196 +316,238 @@ export const HUD: React.FC = () => {
           </div>
         )}
 
-        {/* Right: Tactile 3D Beveled Game Navigation Buttons (Reference 2) */}
-        <div className="pointer-events-auto flex items-center gap-1 sm:gap-2 flex-wrap justify-end max-w-full">
-          {/* Autopilot Guided Tour Button */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              if (typeof document !== 'undefined' && document.pointerLockElement) {
-                document.exitPointerLock();
-              }
-              soundEngine.playClickSound();
-              setIsGuidedTourActive(true);
-            }}
-            className="game-btn-tactile bg-gradient-to-r from-[#D6BC83] to-[#B39352] text-[#111916] font-heading font-black px-3.5 py-1.5 text-xs flex items-center gap-1.5 shadow-md hover:scale-105"
-            title="Start 60-Second Autopilot Tour"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#111916] fill-current" />
-            <span className="hidden sm:inline">60s Tour</span>
-          </button>
+        {/* Right: Consolidated AAA Navigation & Utility Hub */}
+        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end max-w-full">
+          
+          {/* Capsule 1: Core Navigation & Map */}
+          <div className="flex items-center gap-1.5 bg-[#141F1A]/90 backdrop-blur-md p-1 rounded-2xl border border-[#D6BC83]/30 shadow-md">
+            {/* Map (N) */}
+            <button 
+              onClick={(e) => {
+                e.stopPropagation();
+                if (typeof document !== 'undefined' && document.pointerLockElement) {
+                  document.exitPointerLock();
+                }
+                toggleWorldMap();
+                window.dispatchEvent(new CustomEvent('toggle-world-map'));
+              }}
+              className="game-btn-tactile game-btn-emerald px-3 py-1.5 text-xs flex items-center gap-1.5"
+              title="Open Island Expedition Map (N)"
+            >
+              <Compass className="w-3.5 h-3.5 text-[#F0E9DA]" />
+              <span className="hidden sm:inline">Map</span>
+              <kbd className="hidden md:inline px-1 py-0.2 rounded bg-black/40 text-[9px] font-mono text-[#D6BC83]">N</kbd>
+            </button>
 
-          {/* Ask Prasad AI Terminal */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              if (typeof document !== 'undefined' && document.pointerLockElement) {
-                document.exitPointerLock();
-              }
-              soundEngine.playClickSound();
-              setAITerminalOpen(true);
-            }}
-            className="game-btn-tactile game-btn-slate px-3 py-1.5 text-xs flex items-center gap-1.5"
-            title="Ask Prasad AI Guide"
-          >
-            <Bot className="w-3.5 h-3.5 text-[#D6BC83]" />
-            <span className="hidden md:inline">AI Chat</span>
-          </button>
+            {/* Journal (M) */}
+            <button 
+              onClick={(e) => {
+                e.stopPropagation();
+                if (typeof document !== 'undefined' && document.pointerLockElement) {
+                  document.exitPointerLock();
+                }
+                setTrackerOpen(true);
+              }}
+              className="game-btn-tactile game-btn-slate px-3 py-1.5 text-xs flex items-center gap-1.5"
+              title="Open Field Journal & Exploration Codex (M)"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-[#D6BC83]" />
+              <span className="hidden sm:inline">Journal</span>
+              <kbd className="hidden md:inline px-1 py-0.2 rounded bg-black/40 text-[9px] font-mono text-[#D6BC83]">M</kbd>
+            </button>
 
-          {/* Arena Mini-Game */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              if (typeof document !== 'undefined' && document.pointerLockElement) {
-                document.exitPointerLock();
-              }
-              soundEngine.playClickSound();
-              setMiniGameOpen(true);
-            }}
-            className="game-btn-tactile game-btn-slate px-3 py-1.5 text-xs flex items-center gap-1.5"
-            title="Play One More Move Arena Duel"
-          >
-            <Swords className="w-3.5 h-3.5 text-[#D6BC83]" />
-            <span className="hidden md:inline">Duel</span>
-          </button>
-
-          {/* Expedition Map Button */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              if (typeof document !== 'undefined' && document.pointerLockElement) {
-                document.exitPointerLock();
-              }
-              toggleWorldMap();
-              window.dispatchEvent(new CustomEvent('toggle-world-map'));
-            }}
-            className="game-btn-tactile game-btn-emerald px-3.5 py-1.5 text-xs flex items-center gap-1.5"
-            title="Open Expedition Map (N)"
-          >
-            <Compass className="w-3.5 h-3.5 text-[#F0E9DA]" />
-            <span className="hidden sm:inline">Map</span>
-          </button>
-
-          {/* Photo Mode Button */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              if (typeof document !== 'undefined' && document.pointerLockElement) {
-                document.exitPointerLock();
-              }
-              soundEngine.playClickSound();
-              togglePhotoMode();
-            }}
-            className="game-btn-tactile game-btn-slate px-3 py-1.5 text-xs flex items-center gap-1.5"
-            title="Toggle Photo Mode (P)"
-          >
-            <Camera className="w-3.5 h-3.5 text-[#D6BC83]" />
-            <span className="hidden md:inline">Photo</span>
-          </button>
-
-          {/* Guestbook Button */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              if (typeof document !== 'undefined' && document.pointerLockElement) {
-                document.exitPointerLock();
-              }
-              soundEngine.playClickSound();
-              setGuestbookOpen(true);
-            }}
-            className="game-btn-tactile game-btn-slate px-3 py-1.5 text-xs flex items-center gap-1.5"
-            title="Harbor Visitor Guestbook"
-          >
-            <MessageSquare className="w-3.5 h-3.5 text-[#D6BC83]" />
-            <span className="hidden md:inline">Sign</span>
-          </button>
-
-          {/* Journal Button */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              if (typeof document !== 'undefined' && document.pointerLockElement) {
-                document.exitPointerLock();
-              }
-              setTrackerOpen(true);
-            }}
-            className="game-btn-tactile game-btn-slate px-3.5 py-1.5 text-xs flex items-center gap-1.5"
-            title="Open Field Journal (M)"
-          >
-            <BookOpen className="w-3.5 h-3.5 text-[#D6BC83]" />
-            <span className="hidden sm:inline">Journal</span>
-          </button>
-
-          {/* Stations Directory Button */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              if (typeof document !== 'undefined' && document.pointerLockElement) {
-                document.exitPointerLock();
-              }
-              setStationModalOpen(true);
-            }}
-            className="game-btn-tactile game-btn-slate px-3.5 py-1.5 text-xs flex items-center gap-1.5"
-            title="Open Stations Directory"
-          >
-            <Layers className="w-3.5 h-3.5 text-[#D6BC83]" />
-            <span className="hidden sm:inline">Stations</span>
-          </button>
-
-          {/* Quick Resume PDF Download / Recruiter Access */}
-          <a
-            href={`${import.meta.env.BASE_URL}assets/Prasad_Kankhar_Resume.pdf`}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => {
-              e.stopPropagation();
-              soundEngine.playClickSound();
-            }}
-            className="game-btn-tactile game-btn-slate px-3 py-1.5 text-xs flex items-center gap-1.5"
-            title="Open Official Resume PDF"
-          >
-            <FileText className="w-3.5 h-3.5 text-[#D6BC83]" />
-            <span className="hidden md:inline">Resume</span>
-          </a>
-
-          {/* Theme Palette Switcher */}
-          <ThemeToggle compact={true} />
-
-          {/* Audio Mute / Unmute Toggle */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleAudioMute();
-              if (isAudioMuted) {
+            {/* Autopilot Tour */}
+            <button 
+              onClick={(e) => {
+                e.stopPropagation();
+                if (typeof document !== 'undefined' && document.pointerLockElement) {
+                  document.exitPointerLock();
+                }
                 soundEngine.playClickSound();
-                soundEngine.startAmbientAtmosphere();
-              } else {
-                soundEngine.stopAmbientAtmosphere();
-              }
-            }}
-            className={`game-btn-tactile p-2 text-xs flex items-center justify-center ${
-              isAudioMuted ? 'game-btn-crimson' : 'game-btn-slate'
-            }`}
-            title={isAudioMuted ? 'Unmute Audio (Ocean Breeze & SFX)' : 'Mute Audio'}
-          >
-            {isAudioMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#D6BC83]" />}
-          </button>
+                setIsGuidedTourActive(true);
+              }}
+              className="game-btn-tactile bg-gradient-to-r from-[#D6BC83] to-[#B39352] text-[#111916] font-heading font-black px-3 py-1.5 text-xs flex items-center gap-1.5 shadow-sm hover:scale-105"
+              title="Start 60-Second Autopilot Showcase Tour"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-[#111916] fill-current" />
+              <span className="hidden md:inline">Tour</span>
+            </button>
+          </div>
 
-          {/* Main Menu Button */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              if (typeof document !== 'undefined' && document.pointerLockElement) {
-                document.exitPointerLock();
-              }
-              setGameState('menu');
-            }}
-            className="game-btn-tactile game-btn-slate px-3.5 py-1.5 text-xs flex items-center gap-1.5 border-[#D6BC83]/50"
-            title="Open Main Menu (Esc)"
-          >
-            <Menu className="w-3.5 h-3.5 text-[#D6BC83]" />
-            <span>Menu</span>
-          </button>
+          {/* Capsule 2: Interactive Activities Menu */}
+          <div className="relative">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsActivitiesOpen(!isActivitiesOpen);
+                soundEngine.playClickSound();
+              }}
+              className={`game-btn-tactile px-3 py-1.5 text-xs flex items-center gap-1.5 ${
+                isActivitiesOpen ? 'game-btn-gold' : 'game-btn-slate'
+              }`}
+              title="Interactive Exhibits & Features"
+            >
+              <Zap className="w-3.5 h-3.5 text-[#D6BC83]" />
+              <span className="hidden sm:inline">Activities</span>
+              <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${isActivitiesOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            {/* Activities Popover */}
+            {isActivitiesOpen && (
+              <div 
+                className="absolute right-0 top-full mt-2 w-56 p-2 rounded-2xl bg-[#141F1A]/95 border-2 border-[#D6BC83]/40 shadow-[0_16px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl z-50 flex flex-col gap-1 animate-in fade-in zoom-in-95 duration-150"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[#D6BC83]/70 border-b border-[#3A4B40]/30 mb-1">
+                  Interactive Attractions
+                </div>
+
+                {/* AI Chat */}
+                <button
+                  onClick={() => {
+                    setIsActivitiesOpen(false);
+                    soundEngine.playClickSound();
+                    if (typeof document !== 'undefined' && document.pointerLockElement) document.exitPointerLock();
+                    setAITerminalOpen(true);
+                  }}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs text-[#F0E9DA] hover:bg-[#1B2822] hover:text-[#D6BC83] transition-colors text-left cursor-pointer group"
+                >
+                  <Bot className="w-4 h-4 text-[#D6BC83] group-hover:scale-110 transition-transform" />
+                  <div className="flex flex-col">
+                    <span className="font-heading font-bold text-xs">Ask Prasad AI</span>
+                    <span className="text-[10px] font-mono text-[#F0E9DA]/60">Autonomous engineering guide</span>
+                  </div>
+                </button>
+
+                {/* Arena Mini-Game */}
+                <button
+                  onClick={() => {
+                    setIsActivitiesOpen(false);
+                    soundEngine.playClickSound();
+                    if (typeof document !== 'undefined' && document.pointerLockElement) document.exitPointerLock();
+                    setMiniGameOpen(true);
+                  }}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs text-[#F0E9DA] hover:bg-[#1B2822] hover:text-[#D6BC83] transition-colors text-left cursor-pointer group"
+                >
+                  <Swords className="w-4 h-4 text-[#D6BC83] group-hover:scale-110 transition-transform" />
+                  <div className="flex flex-col">
+                    <span className="font-heading font-bold text-xs">Arena Duel</span>
+                    <span className="text-[10px] font-mono text-[#F0E9DA]/60">C++ roguelike battle minigame</span>
+                  </div>
+                </button>
+
+                {/* Photo Mode */}
+                <button
+                  onClick={() => {
+                    setIsActivitiesOpen(false);
+                    soundEngine.playClickSound();
+                    if (typeof document !== 'undefined' && document.pointerLockElement) document.exitPointerLock();
+                    togglePhotoMode();
+                  }}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs text-[#F0E9DA] hover:bg-[#1B2822] hover:text-[#D6BC83] transition-colors text-left cursor-pointer group"
+                >
+                  <Camera className="w-4 h-4 text-[#D6BC83] group-hover:scale-110 transition-transform" />
+                  <div className="flex flex-col">
+                    <span className="font-heading font-bold text-xs">Photo Mode (P)</span>
+                    <span className="text-[10px] font-mono text-[#F0E9DA]/60">Cinematic filters & export</span>
+                  </div>
+                </button>
+
+                {/* Guestbook */}
+                <button
+                  onClick={() => {
+                    setIsActivitiesOpen(false);
+                    soundEngine.playClickSound();
+                    if (typeof document !== 'undefined' && document.pointerLockElement) document.exitPointerLock();
+                    setGuestbookOpen(true);
+                  }}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs text-[#F0E9DA] hover:bg-[#1B2822] hover:text-[#D6BC83] transition-colors text-left cursor-pointer group"
+                >
+                  <MessageSquare className="w-4 h-4 text-[#D6BC83] group-hover:scale-110 transition-transform" />
+                  <div className="flex flex-col">
+                    <span className="font-heading font-bold text-xs">Harbor Guestbook</span>
+                    <span className="text-[10px] font-mono text-[#F0E9DA]/60">Sign the visitor ledger</span>
+                  </div>
+                </button>
+
+                {/* Stations Directory */}
+                <button
+                  onClick={() => {
+                    setIsActivitiesOpen(false);
+                    soundEngine.playClickSound();
+                    if (typeof document !== 'undefined' && document.pointerLockElement) document.exitPointerLock();
+                    setStationModalOpen(true);
+                  }}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs text-[#F0E9DA] hover:bg-[#1B2822] hover:text-[#D6BC83] transition-colors text-left cursor-pointer border-t border-[#3A4B40]/30 mt-1 pt-1.5 group"
+                >
+                  <Layers className="w-4 h-4 text-[#D6BC83] group-hover:scale-110 transition-transform" />
+                  <div className="flex flex-col">
+                    <span className="font-heading font-bold text-xs">All 18 Stations</span>
+                    <span className="text-[10px] font-mono text-[#F0E9DA]/60">Complete district directory</span>
+                  </div>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Capsule 3: System Utilities & Menu */}
+          <div className="flex items-center gap-1.5 bg-[#141F1A]/90 backdrop-blur-md p-1 rounded-2xl border border-[#D6BC83]/30 shadow-md">
+            {/* Quick Resume PDF Download */}
+            <a
+              href={`${import.meta.env.BASE_URL}assets/Prasad_Kankhar_Resume.pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                e.stopPropagation();
+                soundEngine.playClickSound();
+              }}
+              className="game-btn-tactile game-btn-slate px-2.5 py-1.5 text-xs flex items-center gap-1.5"
+              title="Download Official Resume PDF"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#D6BC83]" />
+              <span className="hidden xl:inline text-[11px]">Resume</span>
+            </a>
+
+            {/* Theme Toggle */}
+            <ThemeToggle compact={true} />
+
+            {/* Audio Toggle */}
+            <button 
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleAudioMute();
+                if (isAudioMuted) {
+                  soundEngine.playClickSound();
+                  soundEngine.startAmbientAtmosphere();
+                } else {
+                  soundEngine.stopAmbientAtmosphere();
+                }
+              }}
+              className={`game-btn-tactile p-1.5 text-xs flex items-center justify-center ${
+                isAudioMuted ? 'game-btn-crimson' : 'game-btn-slate'
+              }`}
+              title={isAudioMuted ? 'Unmute Audio (Ocean Breeze & SFX)' : 'Mute Audio'}
+            >
+              {isAudioMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#D6BC83]" />}
+            </button>
+
+            {/* Main Menu [Esc] */}
+            <button 
+              onClick={(e) => {
+                e.stopPropagation();
+                if (typeof document !== 'undefined' && document.pointerLockElement) {
+                  document.exitPointerLock();
+                }
+                setGameState('menu');
+              }}
+              className="game-btn-tactile game-btn-slate px-2.5 sm:px-3 py-1.5 text-xs flex items-center gap-1.5 border-[#D6BC83]/50"
+              title="Open Main Menu (Esc)"
+            >
+              <Menu className="w-3.5 h-3.5 text-[#D6BC83]" />
+              <span className="hidden sm:inline">Menu</span>
+            </button>
+          </div>
+
         </div>
 
       </div>

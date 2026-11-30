@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useGameStore } from '../../store/useGameStore';
 import { soundEngine } from '../../utils/soundEngine';
 import { Sword, Shield, Flame, RotateCcw, X, Trophy, Heart } from 'lucide-react';
@@ -15,6 +15,19 @@ export const MiniGameModal: React.FC = () => {
   ]);
   const [isGameOver, setIsGameOver] = useState(false);
   const [victory, setVictory] = useState(false);
+
+  // Dismiss on Escape
+  useEffect(() => {
+    if (!isMiniGameOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        soundEngine.playClickSound();
+        setMiniGameOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMiniGameOpen, setMiniGameOpen]);
 
   if (!isMiniGameOpen) return null;
 

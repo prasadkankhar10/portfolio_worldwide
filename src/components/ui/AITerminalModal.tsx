@@ -65,6 +65,19 @@ export const AITerminalModal: React.FC = () => {
     }
   }, [messages, isTyping]);
 
+  // Escape key to dismiss modal
+  useEffect(() => {
+    if (!isAITerminalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        soundEngine.playClickSound();
+        setAITerminalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isAITerminalOpen, setAITerminalOpen]);
+
   if (!isAITerminalOpen) return null;
 
   const handleSend = (textToSend?: string) => {
